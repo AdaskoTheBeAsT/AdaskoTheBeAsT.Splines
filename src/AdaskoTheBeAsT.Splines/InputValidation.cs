@@ -133,21 +133,21 @@ public static class InputValidation
 
         for (var i = 0; i < count; i++)
         {
-            var tuple = values[i];
-            if (!double.IsFinite(tuple.X)
-                || !double.IsFinite(tuple.Y))
+            var (x, y) = values[i];
+            if (!double.IsFinite(x)
+                || !double.IsFinite(y))
             {
                 throw new SplineInputException(SplineErrorCode.NonFinite);
             }
 
             if (i > 0
-                && tuple.X <= xs[i - 1])
+                && x <= xs[i - 1])
             {
                 isSorted = false;
             }
 
-            xs[i] = tuple.X;
-            ys[i] = tuple.Y;
+            xs[i] = x;
+            ys[i] = y;
         }
 
         if (isSorted)
@@ -158,9 +158,9 @@ public static class InputValidation
         var indexes = SortIndexes.SortNumberTupleIndexes(values);
         for (var i = 0; i < count; i++)
         {
-            var tuple = values[indexes[i]];
-            xs[i] = tuple.X;
-            ys[i] = tuple.Y;
+            var (x, y) = values[indexes[i]];
+            xs[i] = x;
+            ys[i] = y;
             if (i > 0
                 && xs[i] <= xs[i - 1])
             {
@@ -185,21 +185,21 @@ public static class InputValidation
 
         for (var i = 0; i < count; i++)
         {
-            var tuple = values[i];
-            if (!double.IsFinite(tuple.X)
-                || !double.IsFinite(tuple.Y))
+            var (x, y) = values[i];
+            if (!double.IsFinite(x)
+                || !double.IsFinite(y))
             {
                 throw new SplineInputException(SplineErrorCode.NonFinite);
             }
 
             if (i > 0
-                && tuple.X <= xs[i - 1])
+                && x <= xs[i - 1])
             {
                 isSorted = false;
             }
 
-            xs[i] = tuple.X;
-            ys[i] = tuple.Y;
+            xs[i] = x;
+            ys[i] = y;
         }
 
         if (isSorted)
@@ -210,9 +210,9 @@ public static class InputValidation
         var indexes = SortIndexes.SortNumberTupleIndexes(values);
         for (var i = 0; i < count; i++)
         {
-            var tuple = values[indexes[i]];
-            xs[i] = tuple.X;
-            ys[i] = tuple.Y;
+            var (x, y) = values[indexes[i]];
+            xs[i] = x;
+            ys[i] = y;
             if (i > 0
                 && xs[i] <= xs[i - 1])
             {

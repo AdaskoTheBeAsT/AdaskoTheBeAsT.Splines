@@ -12,7 +12,7 @@ public static class SortIndexes
         var count = values.Count;
         if (count == 0)
         {
-            return Array.Empty<int>();
+            return [];
         }
 
         var indexes = new int[count];
@@ -39,7 +39,7 @@ public static class SortIndexes
         var count = values.Length;
         if (count == 0)
         {
-            return Array.Empty<int>();
+            return [];
         }
 
         var copy = values.ToArray();
@@ -69,7 +69,7 @@ public static class SortIndexes
         var count = values.Count;
         if (count == 0)
         {
-            return Array.Empty<int>();
+            return [];
         }
 
         var indexes = new int[count];
@@ -96,7 +96,7 @@ public static class SortIndexes
         var count = values.Length;
         if (count == 0)
         {
-            return Array.Empty<int>();
+            return [];
         }
 
         var copy = values.ToArray();

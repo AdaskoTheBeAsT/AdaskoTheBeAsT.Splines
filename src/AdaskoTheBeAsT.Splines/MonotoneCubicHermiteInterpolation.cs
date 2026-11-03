@@ -166,9 +166,9 @@ public sealed class MonotoneCubicHermiteInterpolation
 
         if (length <= 1)
         {
-            c1s = Array.Empty<double>();
-            c2s = Array.Empty<double>();
-            c3s = Array.Empty<double>();
+            c1s = [];
+            c2s = [];
+            c3s = [];
             return;
         }
 

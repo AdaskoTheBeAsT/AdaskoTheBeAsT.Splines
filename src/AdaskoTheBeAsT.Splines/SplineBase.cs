@@ -5,6 +5,8 @@ namespace AdaskoTheBeAsT.Splines;
 
 public abstract class SplineBase
 {
+    private protected const string OutOfRangeMessage = "x is out of range";
+
     private readonly double[] _xs;
     private readonly double[] _ys;
 

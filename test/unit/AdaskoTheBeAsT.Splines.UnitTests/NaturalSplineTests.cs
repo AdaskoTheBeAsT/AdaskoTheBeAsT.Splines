@@ -6,6 +6,8 @@ namespace AdaskoTheBeAsT.Splines.UnitTests;
 
 public class NaturalSplineTests
 {
+    private const string ExpectedOutOfRangeMessage = "x is out of range*";
+
     [Fact]
     public void Interpolate_SinglePoint_ShouldReturnSingleYValue()
     {
@@ -93,8 +95,59 @@ public class NaturalSplineTests
             });
         Action below = () => throwSpline.Interpolate(-1);
         Action above = () => throwSpline.Interpolate(3);
-        below.Should().Throw<ArgumentOutOfRangeException>();
-        above.Should().Throw<ArgumentOutOfRangeException>();
+        below.Should()
+            .Throw<ArgumentOutOfRangeException>()
+            .WithParameterName("x")
+            .WithMessage(ExpectedOutOfRangeMessage);
+        above.Should()
+            .Throw<ArgumentOutOfRangeException>()
+            .WithParameterName("x")
+            .WithMessage(ExpectedOutOfRangeMessage);
+    }
+
+    [Fact]
+    public void Interpolate_TwoPoints_ShouldSupportOutOfRangeOptions()
+    {
+        var values = new[]
+        {
+            new NumberPair(0, 0),
+            new NumberPair(2, 4),
+        };
+
+        var clampSpline = new NaturalSpline(
+            values,
+            new SplineOptions
+            {
+                OutOfRange = OutOfRangeStrategy.Clamp,
+            });
+        clampSpline.Interpolate(-1).Should().Be(0);
+        clampSpline.Interpolate(3).Should().Be(4);
+
+        var extrapolateSpline = new NaturalSpline(
+            values,
+            new SplineOptions
+            {
+                OutOfRange = OutOfRangeStrategy.Extrapolate,
+            });
+        extrapolateSpline.Interpolate(-1).Should().BeApproximately(-2, 1e-10);
+        extrapolateSpline.Interpolate(3).Should().BeApproximately(6, 1e-10);
+
+        var throwSpline = new NaturalSpline(
+            values,
+            new SplineOptions
+            {
+                OutOfRange = OutOfRangeStrategy.Throw,
+            });
+        Action below = () => throwSpline.Interpolate(-1);
+        Action above = () => throwSpline.Interpolate(3);
+        below.Should()
+            .Throw<ArgumentOutOfRangeException>()
+            .WithParameterName("x")
+            .WithMessage(ExpectedOutOfRangeMessage);
+        above.Should()
+            .Throw<ArgumentOutOfRangeException>()
+            .WithParameterName("x")
+            .WithMessage(ExpectedOutOfRangeMessage);
     }
 
     [Fact]

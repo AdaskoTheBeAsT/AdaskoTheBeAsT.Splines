@@ -180,7 +180,7 @@ public sealed class NaturalSpline
             if (_outOfRange == OutOfRangeStrategy.Throw
                 && x < x0)
             {
-                throw new ArgumentOutOfRangeException(nameof(x), "x is out of range");
+                throw new ArgumentOutOfRangeException(nameof(x), OutOfRangeMessage);
             }
 
             return _outOfRange == OutOfRangeStrategy.Extrapolate
@@ -193,7 +193,7 @@ public sealed class NaturalSpline
             if (_outOfRange == OutOfRangeStrategy.Throw
                 && x > x1)
             {
-                throw new ArgumentOutOfRangeException(nameof(x), "x is out of range");
+                throw new ArgumentOutOfRangeException(nameof(x), OutOfRangeMessage);
             }
 
             return _outOfRange == OutOfRangeStrategy.Extrapolate
@@ -211,7 +211,7 @@ public sealed class NaturalSpline
     {
         if (_outOfRange == OutOfRangeStrategy.Throw)
         {
-            throw new ArgumentOutOfRangeException(nameof(x), "x is out of range");
+            throw new ArgumentOutOfRangeException(nameof(x), OutOfRangeMessage);
         }
 
         if (_outOfRange == OutOfRangeStrategy.Clamp)
@@ -229,7 +229,7 @@ public sealed class NaturalSpline
     {
         if (_outOfRange == OutOfRangeStrategy.Throw)
         {
-            throw new ArgumentOutOfRangeException(nameof(x), "x is out of range");
+            throw new ArgumentOutOfRangeException(nameof(x), OutOfRangeMessage);
         }
 
         if (_outOfRange == OutOfRangeStrategy.Clamp)

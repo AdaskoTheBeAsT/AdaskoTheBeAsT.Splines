@@ -90,7 +90,7 @@ public sealed class MonotoneCubicHermiteInterpolation
         {
             if (_outOfRange == OutOfRangeStrategy.Throw)
             {
-                throw new ArgumentOutOfRangeException(nameof(x), "x is out of range");
+                throw new ArgumentOutOfRangeException(nameof(x), OutOfRangeMessage);
             }
 
             if (_outOfRange == OutOfRangeStrategy.Clamp)
@@ -104,7 +104,7 @@ public sealed class MonotoneCubicHermiteInterpolation
         {
             if (_outOfRange == OutOfRangeStrategy.Throw)
             {
-                throw new ArgumentOutOfRangeException(nameof(x), "x is out of range");
+                throw new ArgumentOutOfRangeException(nameof(x), OutOfRangeMessage);
             }
 
             if (_outOfRange == OutOfRangeStrategy.Clamp)

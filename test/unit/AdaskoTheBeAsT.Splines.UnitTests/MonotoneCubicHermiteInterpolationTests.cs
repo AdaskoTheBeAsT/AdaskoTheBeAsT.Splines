@@ -140,10 +140,17 @@ public class MonotoneCubicHermiteInterpolationTests
             {
                 OutOfRange = OutOfRangeStrategy.Throw,
             });
+        const string expectedMessage = "x is out of range*";
         Action below = () => throwSpline.Interpolate(-1);
         Action above = () => throwSpline.Interpolate(3);
-        below.Should().Throw<ArgumentOutOfRangeException>();
-        above.Should().Throw<ArgumentOutOfRangeException>();
+        below.Should()
+            .Throw<ArgumentOutOfRangeException>()
+            .WithParameterName("x")
+            .WithMessage(expectedMessage);
+        above.Should()
+            .Throw<ArgumentOutOfRangeException>()
+            .WithParameterName("x")
+            .WithMessage(expectedMessage);
     }
 
     [Fact]
